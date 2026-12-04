@@ -1,7 +1,15 @@
+// Selected patterns, rendered white on black.
+// Full notes for all 50 patterns live in fragment-notes.glsl (not imported).
+
 #define PI 3.1415926535897932384626433832795
+
+uniform int uPattern;
 
 varying vec2 vUV;
 
+/**
+ * Helpers
+ */
 float random(vec2 st) {
   return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
 }
@@ -53,370 +61,124 @@ float cnoise(vec2 P) {
   return 2.3 * n_xy;
 }
 
+/**
+ * Patterns: each returns a strength (0 = black, 1 = white)
+ */
+
+// Crosses
+float pattern15(vec2 uv) {
+  float barX = step(0.4, mod((uv.x * 10.0) - 0.2, 1.0));
+  barX *= step(0.8, mod(uv.y * 10.0, 1.0));
+
+  float barY = step(0.8, mod(uv.x * 10.0, 1.0));
+  barY *= step(0.4, mod((uv.y * 10.0) - 0.2, 1.0));
+
+  return barX + barY;
+}
+
+// Diagonal cross gradient
+float pattern17(vec2 uv) {
+  return min(abs(uv.x - 0.5), abs(uv.y - 0.5));
+}
+
+// Random noise
+float pattern23(vec2 uv) {
+  return random(uv);
+}
+
+// Random grid
+float pattern24(vec2 uv) {
+  vec2 gridUV = vec2(floor(uv.x * 10.0) / 10.0, floor(uv.y * 10.0) / 10.0);
+  return random(gridUV);
+}
+
+// Point light
+float pattern29(vec2 uv) {
+  return 0.02 / distance(uv, vec2(0.5));
+}
+
+// Stretched light
+float pattern30(vec2 uv) {
+  vec2 lightUV = vec2(uv.x * 0.15 + 0.425, uv.y * 0.5 + 0.25);
+  return 0.015 / distance(lightUV, vec2(0.5));
+}
+
+// Rotated star
+float pattern32(vec2 uv) {
+  vec2 rotatedUV = rotate(uv, PI * 0.25, vec2(0.5));
+
+  vec2 lightUVX = vec2(rotatedUV.x * 0.1 + 0.45, rotatedUV.y * 0.5 + 0.25);
+  float lightX = 0.015 / distance(lightUVX, vec2(0.5));
+
+  vec2 lightUVY = vec2(rotatedUV.y * 0.1 + 0.45, rotatedUV.x * 0.5 + 0.25);
+  float lightY = 0.015 / distance(lightUVY, vec2(0.5));
+
+  return lightX * lightY;
+}
+
+// Wavy ring
+float pattern37(vec2 uv) {
+  vec2 wavedUV = vec2(uv.x, uv.y + sin(uv.x * 30.0) * 0.1);
+  return 1.0 - step(0.01, abs(distance(wavedUV, vec2(0.5)) - 0.25));
+}
+
+// Distorted ring, shared by 39-B and 39-C
+float wavedRing(vec2 uv, float frequency) {
+  vec2 wavedUV = vec2(uv.x + sin(uv.y * frequency) * 0.1,
+                      uv.y + sin(uv.x * frequency) * 0.1);
+  return 1.0 - step(0.01, abs(distance(wavedUV, vec2(0.5)) - 0.25));
+}
+
+// Angular rays
+float pattern44(vec2 uv) {
+  float angle = atan(uv.x - 0.5, uv.y - 0.5);
+  angle /= PI * 2.0;
+  angle += 0.5;
+  return sin(angle * 100.0);
+}
+
+// Spiky ring
+float pattern45(vec2 uv) {
+  float angle = atan(uv.x - 0.5, uv.y - 0.5);
+  angle /= PI * 2.0;
+  angle += 0.5;
+  float sinusoid = sin(angle * 100.0);
+
+  float radius = 0.25 + sinusoid * 0.02;
+  return 1.0 - step(0.01, abs(distance(uv, vec2(0.5)) - radius));
+}
+
+// Perlin noise
+float pattern46(vec2 uv) {
+  return cnoise(uv * 10.0);
+}
+
+// Noise contour lines
+float pattern50(vec2 uv) {
+  return step(0.9, sin(cnoise(uv * 10.0) * 20.0));
+}
+
 void main() {
-  /* Pattern 1 */
-  //   gl_FragColor = vec4(vUV, 1.0, 1.0);
-
-  /* Pattern 2 */
-  //   gl_FragColor = vec4(vUV, 0.0, 1.0);
-
-  /* Pattern 3 */
-  // Method A
-  //   float strength = vUV.x;
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-  // Method B
-  //   gl_FragColor = vec4(1.0, 1.0, 1.0, vUV.x);
-
-  /* Pattern 4 */
-  //   float strength = vUV.y;
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 5 */
-  //   float strength = 1.0 - vUV.y;
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 6 */
-  //   float strength = vUV.y * 10.0;
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 7 */
-  // Method A
-  //   float strength = abs(sin(vUV.y * 30.0));
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-  // Method B
-  //   float strength = mod(vUV.y * 10.0, 1.0);
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 8 */
-  // Method A - skip because of performance issues
-  //   float strength = mod(vUV.y * 10.0, 1.0);
-  //   strength = strength < 0.5 ? 0.0 : 1.0;
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-  // Method B
-  //   float strength = mod(vUV.y * 10.0, 1.0);
-  //   strength = step(0.5, strength);
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 9 */
-  //   float strength = mod(vUV.y * 10.0, 1.0);
-  //   strength = step(0.8, strength);
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 10 */
-  //   float strength = mod(vUV.x * 10.0, 1.0);
-  //   strength = step(0.8, strength);
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 11 */
-  //   float strength = step(0.8, mod(vUV.x * 10.0, 1.0));
-  //   strength += step(0.8, mod(vUV.y * 10.0, 1.0));
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 12 */
-  //   float strength = step(0.8, mod(vUV.x * 10.0, 1.0));
-  //   strength *= step(0.8, mod(vUV.y * 10.0, 1.0));
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 13 */
-  //   float strength = step(0.4, mod(vUV.x * 10.0, 1.0));
-  //   strength *= step(0.8, mod(vUV.y * 10.0, 1.0));
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 14 */
-  //   float barX = step(0.4, mod(vUV.x * 10.0, 1.0));
-  //   barX *= step(0.8, mod(vUV.y * 10.0, 1.0));
-
-  //   float barY = step(0.8, mod(vUV.x * 10.0, 1.0));
-  //   barY *= step(0.4, mod(vUV.y * 10.0, 1.0));
-
-  //   float strength = barX + barY;
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 15 */
-  //   float barX = step(0.4, mod((vUV.x * 10.0) - 0.2, 1.0));
-  //   barX *= step(0.8, mod(vUV.y * 10.0, 1.0));
-
-  //   float barY = step(0.8, mod(vUV.x * 10.0, 1.0));
-  //   barY *= step(0.4, mod((vUV.y * 10.0) - 0.2, 1.0));
-
-  //   float strength = barX + barY;
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 16 */
-  //   float strength = abs(vUV.x - 0.5);
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 17 */
-  //   float gradientX = abs(vUV.x - 0.5);
-  //   float gradientY = abs(vUV.y - 0.5);
-
-  //   float strength = min(gradientX, gradientY);
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 18 */
-  //   float gradientX = abs(vUV.x - 0.5);
-  //   float gradientY = abs(vUV.y - 0.5);
-
-  //   float strength = max(gradientX, gradientY);
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 19 */
-  //   float gradientX = step(0.2, abs(vUV.x - 0.5));
-  //   float gradientY = step(0.2, abs(vUV.y - 0.5));
-
-  //   float strength = gradientX + gradientY;
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 20 */
-  //   float gradientX = step(0.4, abs(vUV.x - 0.5));
-  //   float gradientY = step(0.4, abs(vUV.y - 0.5));
-
-  //   float strength = gradientX + gradientY;
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 21 */
-  //   float strength = floor(vUV.x * 10.0) / 10.0;
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 22 */
-  //   float patternX = floor(vUV.x * 10.0) / 10.0;
-  //   float patternY = floor(vUV.y * 10.0) / 10.0;
-
-  //   float strength = patternX * patternY;
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 23 */
-  //   float strength = random(vUV);
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 24 */
-  //   float patternX = floor(vUV.x * 10.0) / 10.0;
-  //   float patternY = floor(vUV.y * 10.0) / 10.0;
-
-  //   vec2 gridUV = vec2(patternX, patternY);
-
-  //   float strength = random(gridUV);
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 25 */
-  //   float patternX = floor(vUV.x * 10.0) / 10.0;
-  //   float patternY = floor(vUV.y * 10.0 + vUV.x * 5.0) / 10.0;
-
-  //   vec2 gridUV = vec2(patternX, patternY);
-
-  //   float strength = random(gridUV);
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 26 */
-  //   float strength = length(vUV);
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 27 */
-  //   Method A
-  //    float strength = length(vUV - 0.5);
-  //    gl_FragColor = vec4(vec3(strength), 1.0);
-  //   Method B
-  //    float strength = distance(vUV, vec2(0.5));
-  //    gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 28 */
-  //   float strength = 1.0 - distance(vUV, vec2(0.5));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 29 */
-  //   float strength = 0.02 / distance(vUV, vec2(0.5));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 30 */
-  //   vec2 lightUV = vec2(vUV.x * 0.15 + 0.425, vUV.y * 0.5 + 0.25);
-  //   float strength = 0.015 / distance(lightUV, vec2(0.5));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 31 */
-  //   vec2 lightUVX = vec2(vUV.x * 0.1 + 0.45, vUV.y * 0.5 + 0.25);
-  //   float lightX = 0.015 / distance(lightUVX, vec2(0.5));
-
-  //   vec2 lightUVY = vec2(vUV.y * 0.1 + 0.45, vUV.x * 0.5 + 0.25);
-  //   float lightY = 0.015 / distance(lightUVY, vec2(0.5));
-
-  //   float strength = lightX * lightY;
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 32 */
-  //   vec2 rotatedUV = rotate(vUV, PI * 0.25, vec2(0.5));
-
-  //   vec2 lightUVX = vec2(rotatedUV.x * 0.1 + 0.45, rotatedUV.y * 0.5 + 0.25);
-  //   float lightX = 0.015 / distance(lightUVX, vec2(0.5));
-
-  //   vec2 lightUVY = vec2(rotatedUV.y * 0.1 + 0.45, rotatedUV.x * 0.5 + 0.25);
-  //   float lightY = 0.015 / distance(lightUVY, vec2(0.5));
-
-  //   float strength = lightX * lightY;
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 33 */
-  //   float strength = step(0.25, distance(vUV, vec2(0.5)));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 34 */
-  //   float strength = abs(distance(vUV, vec2(0.5)) - 0.25);
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 35 */
-  //   float strength = step(0.01, abs(distance(vUV, vec2(0.5)) - 0.25));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 36 */
-  //   float strength = 1.0 - step(0.01, abs(distance(vUV, vec2(0.5)) - 0.25));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 37 */
-  //   vec2 wavedUV = vec2(vUV.x, vUV.y + sin(vUV.x * 30.0) * 0.1);
-  //     float strength = 1.0 - step(0.01, abs(distance(wavedUV, vec2(0.5)) -
-  //   0.25));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 38 */
-  //   vec2 wavedUV =
-  //       vec2(vUV.x + sin(vUV.y * 30.0) * 0.1, vUV.y + sin(vUV.x * 30.0) *
-  //       0.1);
-  //   float strength = 1.0 - step(0.01, abs(distance(wavedUV, vec2(0.5)) -
-  //   0.25));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 39 - A */
-  //   vec2 wavedUV =
-  //       vec2(vUV.x + sin(vUV.y * 100.0) * 0.1, vUV.y + sin(vUV.x * 100.0) *
-  //       0.1);
-  //   float strength = 1.0 - step(0.01, abs(distance(wavedUV, vec2(0.5)) -
-  //   0.25));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 39 - B */
-  //   Same as last one, but with increased intensity
-  //   vec2 wavedUV =
-  //       vec2(vUV.x + sin(vUV.y * 300.0) * 0.1, vUV.y + sin(vUV.x * 300.0) *
-  //       0.1);
-  //   float strength = 1.0 - step(0.01, abs(distance(wavedUV, vec2(0.5)) -
-  //   0.25));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 39 - C */
-  //   Same as last one, but with increased intensity
-  //   vec2 wavedUV =
-  //       vec2(vUV.x + sin(vUV.y * 500.0) * 0.1, vUV.y + sin(vUV.x * 500.0) *
-  //       0.1);
-  //   float strength = 1.0 - step(0.01, abs(distance(wavedUV, vec2(0.5)) -
-  //   0.25));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 40 */
-  //   float angle = atan(vUV.x, vUV.y);
-  //   float strength = angle;
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 41 */
-  //   float angle = atan(vUV.x - 0.5, vUV.y - 0.5);
-  //   float strength = angle;
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 42 */
-  //   float angle = atan(vUV.x - 0.5, vUV.y - 0.5);
-  //   angle /= PI * 2.0;
-  //   angle += 0.5;
-  //   float strength = angle;
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 43 */
-  //   float angle = atan(vUV.x - 0.5, vUV.y - 0.5);
-  //   angle /= PI * 2.0;
-  //   angle += 0.5;
-  //   float strength = mod(angle * 20.0, 1.0);
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 44 */
-  //   float angle = atan(vUV.x - 0.5, vUV.y - 0.5);
-  //   angle /= PI * 2.0;
-  //   angle += 0.5;
-  //   float strength = sin(angle * 100.0);
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 45 */
-  //   float angle = atan(vUV.x - 0.5, vUV.y - 0.5);
-  //   angle /= PI * 2.0;
-  //   angle += 0.5;
-  //   float sinusoid = sin(angle * 100.0);
-
-  //   float radius = 0.25 + sinusoid * 0.02;
-  //   float strength = 1.0 - step(0.01, abs(distance(vUV, vec2(0.5)) -
-  //   radius));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 46 */
-  //   float strength = cnoise(vUV * 10.0);
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 47 */
-  //   float strength = step(0.0, cnoise(vUV * 10.0));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 48 */
-  //   float strength = 1.0 - abs(cnoise(vUV * 10.0));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 49 */
-  //   float strength = sin(cnoise(vUV * 10.0) * 20.0);
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Pattern 50 */
-  //   float strength = step(0.9, sin(cnoise(vUV * 10.0) * 20.0));
-
-  //   gl_FragColor = vec4(vec3(strength), 1.0);
-
-  /* Colored version */
-  float strength = step(0.9, sin(cnoise(vUV * 10.0) * 20.0));
-
-  vec3 blackColor = vec3(0.0);
-  vec3 uvColor = vec3(vUV, 1.0);
-
-  // Interpolate the 3rd param b/w the range of first 2 values
-  vec3 mixedColor = mix(blackColor, uvColor, strength);
-
-  gl_FragColor = vec4(mixedColor, 1.0);
+  float strength = 0.0;
+
+  // 39-B and 39-C use ids 392 and 393 (see script.js)
+  if (uPattern == 15) strength = pattern15(vUV);
+  else if (uPattern == 17) strength = pattern17(vUV);
+  else if (uPattern == 23) strength = pattern23(vUV);
+  else if (uPattern == 24) strength = pattern24(vUV);
+  else if (uPattern == 29) strength = pattern29(vUV);
+  else if (uPattern == 30) strength = pattern30(vUV);
+  else if (uPattern == 32) strength = pattern32(vUV);
+  else if (uPattern == 37) strength = pattern37(vUV);
+  else if (uPattern == 392) strength = wavedRing(vUV, 300.0);
+  else if (uPattern == 393) strength = wavedRing(vUV, 500.0);
+  else if (uPattern == 44) strength = pattern44(vUV);
+  else if (uPattern == 45) strength = pattern45(vUV);
+  else if (uPattern == 46) strength = pattern46(vUV);
+  else if (uPattern == 50) strength = pattern50(vUV);
+
+  // Some patterns go below 0 or above 1
+  strength = clamp(strength, 0.0, 1.0);
+
+  gl_FragColor = vec4(vec3(strength), 1.0);
 }

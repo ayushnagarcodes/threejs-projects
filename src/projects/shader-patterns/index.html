@@ -7,7 +7,16 @@
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <canvas class="webgl"></canvas>
+    <header>
+        <h1>Shader Patterns</h1>
+    </header>
+
+    <main class="patterns" id="patterns">
+        <!-- One canvas behind the grid; each cell gets its own viewport -->
+        <canvas class="webgl"></canvas>
+        <!-- Pattern cells are inserted by script.js -->
+    </main>
+
     <script type="module" src="./script.js"></script>
 </body>
 </html>
