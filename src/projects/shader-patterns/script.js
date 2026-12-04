@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createViewer } from "../../common/viewer/viewer.js";
 import vertexShader from "./shaders/vertex.glsl";
 import fragmentShader from "./shaders/fragment.glsl";
 
@@ -33,12 +34,15 @@ const cells = patterns.map((pattern) => {
   const figure = document.createElement("figure");
   figure.className = "pattern";
   figure.innerHTML = `
-    <div class="pattern-view"></div>
+    <button type="button" class="pattern-view" aria-label="Open pattern ${pattern.label}"></button>
     <figcaption>Pattern ${pattern.label}</figcaption>
   `;
   container.appendChild(figure);
 
-  return { ...pattern, element: figure.querySelector(".pattern-view") };
+  const element = figure.querySelector(".pattern-view");
+  element.addEventListener("click", () => openViewer(pattern));
+
+  return { ...pattern, element };
 });
 
 /**
@@ -109,3 +113,18 @@ const render = () => {
 
 // The patterns are static, so only re-render when the layout changes
 new ResizeObserver(render).observe(container);
+
+/**
+ * Viewer: a dialog with one pattern and orbit controls
+ */
+const viewer = createViewer({ cameraPosition: [0.4, -0.3, 1.6] });
+
+// Its own copy of the material, so the grid setting uPattern can't change it
+const viewerMaterial = material.clone();
+viewerMaterial.side = THREE.DoubleSide;
+viewer.scene.add(new THREE.Mesh(geometry, viewerMaterial));
+
+function openViewer(pattern) {
+  viewerMaterial.uniforms.uPattern.value = pattern.id;
+  viewer.open(`Pattern ${pattern.label}`);
+}

@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap");
+
 *,
 *::before,
 *::after {
@@ -24,10 +26,20 @@ header {
   text-align: center;
 }
 
+/* Same as the home page's .main-heading, but smaller */
 h1 {
-  font-size: 3.2rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 4.4rem;
   font-weight: 500;
-  letter-spacing: -0.04em;
+  line-height: 1;
+  word-spacing: 0.8rem;
+  letter-spacing: -0.2rem;
+}
+
+@media screen and (max-width: 500px) {
+  h1 {
+    font-size: 3.6rem;
+  }
 }
 
 .patterns {
@@ -50,9 +62,21 @@ h1 {
   position: relative;
 }
 
+/* A transparent button over its patch of the canvas */
 .pattern-view {
+  display: block;
+  width: 100%;
   aspect-ratio: 1;
+  background: none;
+  border: none;
   outline: 1px solid #222;
+  cursor: pointer;
+  transition: outline-color 0.2s;
+}
+
+.pattern-view:hover,
+.pattern-view:focus-visible {
+  outline-color: #888;
 }
 
 .pattern figcaption {
