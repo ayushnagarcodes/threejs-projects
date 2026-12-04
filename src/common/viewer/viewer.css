@@ -1,5 +1,7 @@
 /* Styles for the dialog built by viewer.js.
-   Uses px, not rem, so it looks the same whatever the project's root font size. */
+   Uses px, not rem, so it looks the same whatever the project's root font size.
+   Colours come from src/common/theme.css when the page uses it; the fallbacks
+   are a dark dialog for pages that don't. */
 
 body:has(.viewer[open]) {
   overflow: hidden;
@@ -14,16 +16,24 @@ body:has(.viewer[open]) {
   max-width: none;
   max-height: none;
   padding: 0;
-  background: var(--viewer-background, #161616);
-  color: #fff;
-  border: 1px solid #333;
-  border-radius: 12px;
+  background: var(--viewer-background, var(--surface, #161616));
+  color: var(--fg, #ececec);
+  border: 1px solid var(--border, #333);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgb(12 12 13 / 0.25);
   overflow: hidden;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 .viewer::backdrop {
-  background: rgb(0 0 0 / 0.8);
+  background: rgb(12 12 13 / 0.8);
+}
+
+/* A light dialog needs a dimmed page behind it to stand out */
+@media (prefers-color-scheme: light) {
+  .viewer::backdrop {
+    background: rgb(20 20 20 / 0.3);
+  }
 }
 
 .viewer-canvas {
@@ -54,7 +64,7 @@ body:has(.viewer[open]) {
 .viewer-hint {
   bottom: 18px;
   font-size: 12px;
-  color: #888;
+  color: var(--muted, #888);
 }
 
 .viewer-close {
@@ -66,8 +76,8 @@ body:has(.viewer[open]) {
   font: inherit;
   font-size: 20px;
   line-height: 1;
-  color: #fff;
-  background: rgb(255 255 255 / 0.08);
+  color: inherit;
+  background: color-mix(in srgb, currentColor 8%, transparent);
   border: none;
   border-radius: 50%;
   cursor: pointer;
@@ -75,5 +85,5 @@ body:has(.viewer[open]) {
 
 .viewer-close:hover,
 .viewer-close:focus-visible {
-  background: rgb(255 255 255 / 0.2);
+  background: color-mix(in srgb, currentColor 18%, transparent);
 }

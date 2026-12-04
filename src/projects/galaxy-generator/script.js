@@ -19,12 +19,12 @@ const scene = new THREE.Scene();
  */
 const parameters = {
   count: 100_000,
-  size: 0.01,
-  radius: 3,
-  branches: 5,
-  spin: 1,
-  randomness: 0.2,
-  randomnessPower: 3,
+  size: 0.004,
+  radius: 4.27,
+  branches: 11,
+  spin: 1.435,
+  randomness: 0.304,
+  randomnessPower: 4.468,
   insideColor: "#ff6030",
   outsideColor: "#1b3984",
 };
@@ -188,13 +188,13 @@ const camera = new THREE.PerspectiveCamera(
   0.1,
   100,
 );
-camera.position.x = 3;
-camera.position.y = 3;
-camera.position.z = 3;
+// Low angle, with the galaxy's centre a little below the middle of the screen
+camera.position.set(2.1, 2.3, 2.1);
 scene.add(camera);
 
 // Controls
 const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 0.85, 0);
 controls.enableDamping = true;
 
 /**

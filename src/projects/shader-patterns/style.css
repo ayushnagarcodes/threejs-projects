@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap");
+@import "../../common/theme.css";
 
 *,
 *::before,
@@ -16,9 +17,6 @@ html {
 body {
   min-height: 100vh;
   padding: 6rem 2.4rem;
-  background: #000;
-  color: #fff;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 header {
@@ -28,7 +26,7 @@ header {
 
 /* Same as the home page's .main-heading, but smaller */
 h1 {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-heading);
   font-size: 4.4rem;
   font-weight: 500;
   line-height: 1;
@@ -48,7 +46,7 @@ h1 {
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
-  gap: 3.2rem 2.4rem;
+  gap: 2.4rem 2rem;
 }
 
 /* Sits behind the cells and covers the whole grid, so it scrolls with it */
@@ -58,29 +56,53 @@ h1 {
   pointer-events: none;
 }
 
+/* Same card as the home page. It stays unpositioned so its fill paints
+   below the canvas; only the button is lifted above it. */
 .pattern {
-  position: relative;
+  padding: var(--card-padding);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  cursor: pointer;
+  transition: border-color 0.2s;
 }
 
-/* A transparent button over its patch of the canvas */
+.pattern:hover {
+  border-color: var(--border-hover);
+}
+
+.pattern:has(.pattern-view:focus-visible) {
+  border-color: var(--border-strong);
+  outline: 2px solid var(--border-strong);
+  outline-offset: 2px;
+}
+
+/* A transparent button over its patch of the canvas, above the canvas.
+   The canvas is square, so the rounded corners come from a ring of shadow in
+   the card colour that covers the bits of canvas outside the radius. */
 .pattern-view {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   aspect-ratio: 1;
   background: none;
   border: none;
-  outline: 1px solid #222;
+  border-radius: var(--card-inner-radius);
+  box-shadow: 0 0 0 0.5rem var(--surface);
+  outline: none;
   cursor: pointer;
-  transition: outline-color 0.2s;
 }
 
-.pattern-view:hover,
-.pattern-view:focus-visible {
-  outline-color: #888;
-}
-
+/* A small extra inset keeps the text inside the pattern's corner curve */
 .pattern figcaption {
-  margin-top: 1rem;
+  padding: 1rem 0.4rem 0.4rem;
   font-size: 1.3rem;
-  color: #888;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.pattern:hover figcaption,
+.pattern:has(.pattern-view:focus-visible) figcaption {
+  color: var(--fg);
 }

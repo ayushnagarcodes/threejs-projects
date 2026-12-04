@@ -9,14 +9,15 @@ import "./viewer.css";
  *
  * @param {object} [options]
  * @param {string} [options.hint] Text in the bottom-left corner
- * @param {THREE.ColorRepresentation} [options.background] Canvas and dialog colour
+ * @param {string} [options.background] CSS colour behind the scene. Defaults to the
+ *   theme's --surface (see src/common/theme.css), or a dark grey without it
  * @param {[number, number, number]} [options.cameraPosition] Where the camera starts on every open
  * @param {number} [options.fov] Camera field of view
  * @param {(elapsed: number) => void} [options.onTick] Runs every frame while open, with seconds since opening
  */
 export function createViewer({
   hint = "Drag to rotate · Scroll to zoom",
-  background = 0x161616,
+  background,
   cameraPosition = [0, 0, 2],
   fov = 50,
   onTick,
@@ -38,8 +39,7 @@ export function createViewer({
   const titleElement = dialog.querySelector(".viewer-title");
   dialog.querySelector(".viewer-hint").textContent = hint;
 
-  const backgroundColor = new THREE.Color(background);
-  dialog.style.setProperty("--viewer-background", `#${backgroundColor.getHexString()}`);
+  if (background) dialog.style.setProperty("--viewer-background", background);
 
   /**
    * Three.js
@@ -53,8 +53,9 @@ export function createViewer({
   controls.enableDamping = true;
   controls.saveState();
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setClearColor(backgroundColor);
+  // Transparent, so the dialog's CSS background (and the theme) shows through
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setClearAlpha(0);
 
   const resize = () => {
     const width = canvas.clientWidth;

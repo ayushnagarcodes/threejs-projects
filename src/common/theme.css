@@ -1,0 +1,49 @@
+/* Shared light / dark theme for the pages we style ourselves (home, shader-patterns).
+   Follows the OS setting, no switcher. Three.js scenes keep their own colours.
+   No pure #000 / #fff: off-black and off-white are easier on the eyes.
+
+   Import it from a page's stylesheet, after any remote @import url(...):
+     @import "../../common/theme.css";
+*/
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f6f6f4;
+  --surface: #fbfbfa;
+  --fg: #141414;
+  --muted: #6e6e6e;
+  --border: #dddddb;
+  --border-hover: #c2c2bf;
+  --border-strong: #8a8a8a;
+
+  /* Frames around dark scene thumbnails, the same in both themes */
+  --frame: #121214;
+
+  /* Cards: media inset by the padding, so its radius is the outer one minus
+     the padding and the two corners stay concentric */
+  --card-radius: 1.6rem;
+  --card-padding: 0.8rem;
+  --card-inner-radius: calc(var(--card-radius) - var(--card-padding));
+
+  --font-heading: "Poppins", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0c0d;
+    --surface: #131315;
+    --fg: #ececec;
+    --muted: #888;
+    --border: #222;
+    --border-hover: #3a3a3d;
+    --border-strong: #777;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+}

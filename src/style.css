@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap");
+@import "./common/theme.css";
 
 /*****************/
 /* Reset default */
@@ -19,16 +20,11 @@ html {
 }
 
 body {
+  min-height: 100vh;
   padding: 10rem 4rem;
   max-width: 144rem;
   margin: 0 auto;
-  font-family: "Poppins", sans-serif;
-  font-size: 1.8rem;
-  color: #333;
-}
-
-ul {
-  list-style: none;
+  font-size: 1.6rem;
 }
 
 a {
@@ -38,63 +34,127 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-button {
-  background: none;
-  outline: transparent;
-  border: none;
-  font-family: inherit;
-  font-size: inherit;
-  color: inherit;
-  line-height: var(--lh-400);
-  cursor: pointer;
-}
-
 img {
+  display: block;
   max-width: 100%;
 }
 
-/********/
-/* Main */
-/********/
+/**********/
+/* Header */
+/**********/
 
 header {
-  margin: 0 auto 9rem;
+  margin: 0 auto 8rem;
   text-align: center;
 }
 
 .main-heading {
+  font-family: var(--font-heading);
   font-size: 6.4rem;
   font-weight: 500;
   line-height: 1;
   word-spacing: 0.8rem;
   letter-spacing: -0.2rem;
-  margin-bottom: 2.4rem;
+  margin-bottom: 2rem;
 }
 
-header a {
+.byline {
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+
+.byline a {
+  color: var(--fg);
   text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.3rem;
+}
+
+.byline a:hover {
+  text-decoration-color: currentColor;
 }
 
 @media screen and (max-width: 500px) {
-  h1 {
-    font-size: 4.8rem !important;
+  body {
+    padding: 6rem 2.4rem;
+  }
+
+  .main-heading {
+    font-size: 4.8rem;
   }
 }
+
+/*********/
+/* Grid  */
+/*********/
 
 .projects-grid {
   margin: 0 auto;
   max-width: 120rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(35rem, 40%));
-  gap: 4.8rem;
-  justify-content: center;
+  grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr));
+  gap: 3.2rem 2.4rem;
 }
 
+/* One card holds the thumbnail and the title, both inset by the padding */
 .project-card {
-  border: 3px solid #000;
+  display: block;
+  padding: var(--card-padding);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* Thumbnails are dark scenes in both themes, so the frame stays dark too */
+.project-thumb {
   aspect-ratio: 4 / 3;
-  border-radius: 2rem;
+  border-radius: var(--card-inner-radius);
   overflow: hidden;
-  display: grid;
-  place-items: center;
+  background: var(--frame);
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* A small extra inset keeps the text inside the thumbnail's corner curve */
+.project-title {
+  padding: 1rem 0.4rem 0.4rem;
+  font-size: 1.4rem;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.project-card:hover {
+  border-color: var(--border-hover);
+}
+
+.project-card:focus-visible {
+  border-color: var(--border-strong);
+}
+
+.project-card:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 2px;
+}
+
+.project-card:hover img,
+.project-card:focus-visible img {
+  transform: scale(1.03);
+}
+
+.project-card:hover .project-title,
+.project-card:focus-visible .project-title {
+  color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-thumb img {
+    transition: none;
+  }
 }

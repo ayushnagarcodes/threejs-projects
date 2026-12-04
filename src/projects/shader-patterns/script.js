@@ -39,8 +39,10 @@ const cells = patterns.map((pattern) => {
   `;
   container.appendChild(figure);
 
+  // The whole card opens it; the button inside keeps it keyboard-accessible
+  // (Enter on the button fires a click that bubbles up here)
+  figure.addEventListener("click", () => openViewer(pattern));
   const element = figure.querySelector(".pattern-view");
-  element.addEventListener("click", () => openViewer(pattern));
 
   return { ...pattern, element };
 });

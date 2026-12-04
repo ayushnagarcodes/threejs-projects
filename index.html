@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Three.js Projects</title>
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <header>
       <h1 class="main-heading">Three.js Projects</h1>
-      <p>
+      <p class="byline">
         /* Built by
         <a href="https://github.com/ayushnagarcodes" target="_blank">Ayush N</a>
         */
@@ -46,13 +47,17 @@
 
         projects.forEach((project) => {
           const projectCard = document.createElement("a");
+          projectCard.className = "project-card";
           projectCard.href = `./projects/${project.id}/`;
           projectCard.target = "_blank";
 
           projectCard.innerHTML = `
-                    <article id="${project.id}" class="project-card">
-                        <img src="${project.thumbnail}" alt="${project.title}" title="${project.title}" />
-                    </article>
+                    <div class="project-thumb">
+                        <img src="${project.thumbnail}" alt="" />
+                    </div>
+                    <p class="project-title">
+                        ${project.title} <span aria-hidden="true">↗</span>
+                    </p>
                 `;
 
           grid.appendChild(projectCard);
