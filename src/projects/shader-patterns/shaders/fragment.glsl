@@ -77,14 +77,10 @@ float pattern15(vec2 uv) {
 }
 
 // Diagonal cross gradient
-float pattern17(vec2 uv) {
-  return min(abs(uv.x - 0.5), abs(uv.y - 0.5));
-}
+float pattern17(vec2 uv) { return min(abs(uv.x - 0.5), abs(uv.y - 0.5)); }
 
 // Random noise
-float pattern23(vec2 uv) {
-  return random(uv);
-}
+float pattern23(vec2 uv) { return random(uv); }
 
 // Random grid
 float pattern24(vec2 uv) {
@@ -93,9 +89,7 @@ float pattern24(vec2 uv) {
 }
 
 // Point light
-float pattern29(vec2 uv) {
-  return 0.02 / distance(uv, vec2(0.5));
-}
+float pattern29(vec2 uv) { return 0.02 / distance(uv, vec2(0.5)); }
 
 // Stretched light
 float pattern30(vec2 uv) {
@@ -149,33 +143,43 @@ float pattern45(vec2 uv) {
 }
 
 // Perlin noise
-float pattern46(vec2 uv) {
-  return cnoise(uv * 10.0);
-}
+float pattern46(vec2 uv) { return cnoise(uv * 10.0); }
 
 // Noise contour lines
-float pattern50(vec2 uv) {
-  return step(0.9, sin(cnoise(uv * 10.0) * 20.0));
-}
+float pattern50(vec2 uv) { return step(0.9, sin(cnoise(uv * 10.0) * 20.0)); }
 
 void main() {
   float strength = 0.0;
 
   // 39-B and 39-C use ids 392 and 393 (see script.js)
-  if (uPattern == 15) strength = pattern15(vUV);
-  else if (uPattern == 17) strength = pattern17(vUV);
-  else if (uPattern == 23) strength = pattern23(vUV);
-  else if (uPattern == 24) strength = pattern24(vUV);
-  else if (uPattern == 29) strength = pattern29(vUV);
-  else if (uPattern == 30) strength = pattern30(vUV);
-  else if (uPattern == 32) strength = pattern32(vUV);
-  else if (uPattern == 37) strength = pattern37(vUV);
-  else if (uPattern == 392) strength = wavedRing(vUV, 300.0);
-  else if (uPattern == 393) strength = wavedRing(vUV, 500.0);
-  else if (uPattern == 44) strength = pattern44(vUV);
-  else if (uPattern == 45) strength = pattern45(vUV);
-  else if (uPattern == 46) strength = pattern46(vUV);
-  else if (uPattern == 50) strength = pattern50(vUV);
+  if (uPattern == 15)
+    strength = pattern15(vUV);
+  else if (uPattern == 17)
+    strength = pattern17(vUV);
+  else if (uPattern == 23)
+    strength = pattern23(vUV);
+  else if (uPattern == 24)
+    strength = pattern24(vUV);
+  else if (uPattern == 29)
+    strength = pattern29(vUV);
+  else if (uPattern == 30)
+    strength = pattern30(vUV);
+  else if (uPattern == 32)
+    strength = pattern32(vUV);
+  else if (uPattern == 37)
+    strength = pattern37(vUV);
+  else if (uPattern == 392)
+    strength = wavedRing(vUV, 300.0);
+  else if (uPattern == 393)
+    strength = wavedRing(vUV, 500.0);
+  else if (uPattern == 44)
+    strength = pattern44(vUV);
+  else if (uPattern == 45)
+    strength = pattern45(vUV);
+  else if (uPattern == 46)
+    strength = pattern46(vUV);
+  else if (uPattern == 50)
+    strength = pattern50(vUV);
 
   // Some patterns go below 0 or above 1
   strength = clamp(strength, 0.0, 1.0);
