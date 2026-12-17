@@ -132,14 +132,6 @@ gui.add(parameters, "pattern", patterns).onChange((value) => {
   patternStartTime = timer.getElapsed();
 });
 gui
-  .add(parameters, "speed")
-  .min(0)
-  .max(2)
-  .step(0.01)
-  .onChange((value) => {
-    material.uniforms.uSpeed.value = value;
-  });
-gui
   .add(parameters, "count")
   .min(100)
   .max(1000000)
