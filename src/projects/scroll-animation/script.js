@@ -1,11 +1,11 @@
 import * as THREE from "three";
-import GUI from "lil-gui";
+import { createGui } from "../../common/gui.js";
 import gsap from "gsap";
 
 /**
  * Debug
  */
-const gui = new GUI();
+const gui = createGui();
 
 const parameters = {
   materialColor: "#ffeded",

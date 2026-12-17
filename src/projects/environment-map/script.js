@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import GUI from "lil-gui";
+import { createGui } from "../../common/gui.js";
 import {
   GLTFLoader,
   OrbitControls,
@@ -21,7 +21,7 @@ const textureLoader = new THREE.TextureLoader();
  * Base
  */
 // Debug
-const gui = new GUI();
+const gui = createGui();
 
 // Canvas
 const canvas = document.querySelector("canvas.webgl");

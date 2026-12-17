@@ -2,14 +2,14 @@
 
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import GUI from "lil-gui";
+import { createGui } from "../../common/gui.js";
 import CANNON from "cannon";
 
 /**
  * Debug
  */
 const debugObject = {};
-const gui = new GUI();
+const gui = createGui();
 
 /**
  * Base

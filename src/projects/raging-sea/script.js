@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import GUI from "lil-gui";
+import { createGui } from "../../common/gui.js";
 import waterVertexShader from "./shaders/water/vertex.glsl";
 import waterFragmentShader from "./shaders/water/fragment.glsl";
 
@@ -8,7 +8,7 @@ import waterFragmentShader from "./shaders/water/fragment.glsl";
  * Base
  */
 // Debug
-const gui = new GUI({ width: 340 });
+const gui = createGui({ width: 340 });
 const debugObject = {};
 
 // Canvas

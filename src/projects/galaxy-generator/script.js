@@ -1,12 +1,12 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import GUI from "lil-gui";
+import { createGui } from "../../common/gui.js";
 
 /**
  * Base
  */
 // Debug
-const gui = new GUI();
+const gui = createGui();
 
 // Canvas
 const canvas = document.querySelector("canvas.webgl");

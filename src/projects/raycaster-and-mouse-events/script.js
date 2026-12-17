@@ -2,14 +2,14 @@
 
 import * as THREE from "three";
 import { GLTFLoader, OrbitControls } from "three/examples/jsm/Addons.js";
-import GUI from "lil-gui";
+import { createGui } from "../../common/gui.js";
 import gsap from "gsap";
 
 /**
  * Base
  */
 // Debug
-const gui = new GUI();
+const gui = createGui();
 
 // Canvas
 const canvas = document.querySelector("canvas.webgl");
