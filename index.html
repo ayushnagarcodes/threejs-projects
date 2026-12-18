@@ -22,7 +22,8 @@
     </main>
 
     <script>
-      // Projects config
+      // Projects config, oldest first: add new projects at the end.
+      // The grid shows them newest first.
       const projects = [
         {
           id: "haunted-house",
@@ -60,7 +61,7 @@
       function renderProjects() {
         const grid = document.getElementById("projects-grid");
 
-        projects.forEach((project) => {
+        projects.toReversed().forEach((project) => {
           const projectCard = document.createElement("a");
           projectCard.className = "project-card";
           projectCard.href = `./projects/${project.id}/`;
